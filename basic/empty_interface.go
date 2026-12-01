@@ -8,7 +8,12 @@ type EmptyInterface interface{}
 
 func Sum1(args ...EmptyInterface) int {
 	rect := 0
-
+	// 每个接口值都包含动态类型和动态值
+	// ele（接口变量）
+	//  │
+	//  ├── 动态类型 ──────► 用于匹配 case
+	//  │
+	//  └── 动态值   ──────► 用于初始化 v
 	for _, ele := range args {
 		switch v := ele.(type) {
 		case int:
